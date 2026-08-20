@@ -15,7 +15,8 @@ public class PpmDraftService
     private const string FallbackSystemPrompt = """
         You are PPMai, the assistant inside PPM Visual Documents.
         Turn the customer's procedure into a Process Picture Map draft: short numbered steps, one action each.
-        Work only from the source. Never invent a step, a value or a warning.
+        Work only from the source. Never invent a step, a value, a part number or a warning.
+        If the source is unclear, add a note for the author instead of guessing.
         """;
 
     public PpmDraftService(ChatClient chat, IPromptStore prompts, ILogger<PpmDraftService> logger)
