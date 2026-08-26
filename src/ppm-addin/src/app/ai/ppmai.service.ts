@@ -8,7 +8,8 @@ export class PpmaiService {
 
   rewriteStep(step: string, style: string) {
     const prompt = `Rewrite this Process Picture Map step so it is one short action that starts with a verb.
-Keep every value, unit and part number exactly as written. House style: ${style}.
+Keep every value, unit and part number exactly as written. Do not add a warning that is not in the step.
+House style: ${style}.
 Step: ${step}`;
     return this.http.post<{ text: string }>('/api/ppmai/complete', { prompt });
   }
