@@ -1,0 +1,7 @@
+# lite-prompt discovery rules (https://github.com/ArthurGao/lite-prompt, design §7)
+include = ["src/**/Prompts/**"]
+tag_pattern = "v*"
+
+[code]
+# prompts still written as strings in the service and the add-in; not this repo's own scripts/
+include = ["src/**"]

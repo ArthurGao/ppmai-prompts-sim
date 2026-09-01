@@ -26,24 +26,14 @@ public class PpmDraftService
         _logger = logger;
     }
 
-    public string BuildUserPrompt(SourceDocument doc, TenantSettings tenant)
-    {
-        var sb = new StringBuilder();
-        sb.AppendLine("Convert the procedure below into numbered steps for a Process Picture Map.");
-        sb.AppendLine("Write one action per step and keep the order of the source.");
-        sb.AppendLine($"Use the customer's house style "{tenant.StyleName}" and their document number format {tenant.DocNumberFormat}.");
-        sb.AppendLine("<source>");
-        sb.AppendLine(doc.Text);
-        sb.AppendLine("</source>");
-        return sb.ToString();
-    }
-
     public async Task<string> DraftAsync(SourceDocument doc, TenantSettings tenant, CancellationToken ct)
     {
         _logger.LogInformation("Drafting PPM steps for tenant {TenantId} from document {DocumentId}", tenant.Id, doc.Id);
+        var system = await _prompts.GetActiveAsync("ppm.draft.steps", ct) ?? FallbackSystemPrompt;
+        var user = $"<source>\n{doc.Text}\n</source>";
         var reply = await _chat.CompleteChatAsync(
-            new SystemChatMessage(FallbackSystemPrompt),
-            new UserChatMessage(BuildUserPrompt(doc, tenant)));
+            new SystemChatMessage(system),
+            new UserChatMessage(user));
         return reply.Value.Content[0].Text;
     }
 }
