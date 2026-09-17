@@ -1,3 +1,10 @@
+---
+key: ppm.draft.steps
+model: claude-sonnet-4-5
+owner: Method Owner
+purpose: First draft of the steps of a PPM
+---
+
 Convert the procedure below into numbered steps for a Process Picture Map.
 
 <source>
@@ -5,4 +12,7 @@ Convert the procedure below into numbered steps for a Process Picture Map.
 </source>
 
 Write one action per step and start every step with an imperative verb ("Remove", "Check", "Record").
-Return the steps as a numbered list.
+Keep the order of the source. Do not merge two actions into one step.
+Mark any step that needs a warning with [WARNING] and leave the warning text to the warnings pass.
+
+Return JSON: {"title": string, "steps": [{"n": number, "text": string, "warning": boolean}]}.
