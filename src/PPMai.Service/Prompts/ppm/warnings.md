@@ -12,4 +12,4 @@ From the source below, list every warning, caution and item of personal protecti
 </source>
 
 For each one return: the step it belongs to, the level (DANGER, WARNING, CAUTION, NOTE), and the exact
-wording of the source. Do not soften or reword a safety statement.
+wording of the source. Do not soften or reword a safety statement.   
