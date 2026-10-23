@@ -10,4 +10,5 @@ follow the step without reading the text twice.
 
 {% for step in steps %}{{ step.n }}. {{ step.text }}
 {% endfor %}
-Describe what is in frame, from which angle, and what to circle or point at. One sentence per step.
+Describe what is in frame, from which angle, and what to circle or point at. One sentence per step. Say "no picture" for steps where a photo would not help (for example, "Wait 5
+minutes").
