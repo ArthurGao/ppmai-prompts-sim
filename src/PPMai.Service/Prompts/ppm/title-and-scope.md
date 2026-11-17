@@ -12,7 +12,7 @@ Read the source and write the header block of a PPM:
 - Roles: who performs it and who signs it off.
 
 <source>
-{{ source_text }}
+{{ source_document }}
 </source>
 
 Use the customer's document number format: {{ doc_number_format }}.
