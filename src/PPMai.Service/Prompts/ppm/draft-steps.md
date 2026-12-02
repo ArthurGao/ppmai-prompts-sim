@@ -11,7 +11,7 @@ Convert the procedure below into numbered steps for a Process Picture Map.
 {{ source_document }}
 </source>
 
-Write one action per step, in at most 12 words, and start every step with an imperative verb ("Remove", "Check", "Record").
+Write one action per step, as short as the action allows, and start every step with an imperative verb ("Remove", "Check", "Record").
 Keep the order of the source. Do not merge two actions into one step.
 If a step names a tool, a setting or a reading, keep it exactly as written in the source.
 Mark any step that needs a warning with [WARNING] and leave the warning text to the warnings pass.
