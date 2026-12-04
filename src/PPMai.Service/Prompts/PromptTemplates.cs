@@ -10,7 +10,7 @@ public static class PromptTemplates
     public static string ScopeUserPrompt(string equipment, string site, string sourceText) => $"""
         Write the scope section of a Process Picture Map for {equipment} at {site}.
         Say what the procedure covers and what it does not cover, in two short paragraphs. List the isolation points the source names; never invent one.
-        Keep the title under 12 words.
+        Keep the title under 10 words.
         <source>
         {sourceText}
         </source>
